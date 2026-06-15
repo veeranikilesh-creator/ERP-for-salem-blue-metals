@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Invoice {
+  id        String   @id
+  customer  String
+  date      String
+  dueDate   String
+  amount    Float
+  status    String   @default("Pending")
+  items     Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Employee {
+  id         String   @id
+  name       String
+  role       String
+  department String
+  email      String   @unique
+  status     String   @default("Active")
+  joinDate   String
+  avatar     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model InventoryItem {
+  id           String   @id
+  name         String
+  category     String
+  quantity     Int      @default(0)
+  unit         String
+  unitPrice    Float
+  reorderPoint Int      @default(0)
+  warehouse    String
+  status       String   @default("In Stock")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model PurchaseOrder {
+  id          String              @id
+  vendor      String
+  status      String              @default("draft")
+  notes       String?
+  subtotal    Float                @default(0)
+  tax         Float                @default(0)
+  total       Float                @default(0)
+  items       PurchaseOrderItem[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model PurchaseOrderItem {
+  id          String        @id @default(cuid())
+  orderId     String
+  sku         String
+  name        String
+  quantity    Int           @default(1)
+  unitPrice   Float         @default(0)
+  order       PurchaseOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
