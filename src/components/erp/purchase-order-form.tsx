@@ -368,7 +368,7 @@ export function PurchaseOrderForm() {
                         />
                       </TableCell>
                       <TableCell className="text-sm font-medium text-right">
-                        ${(item.quantity * item.unitPrice).toFixed(2)}
+                        ₹{(item.quantity * item.unitPrice).toFixed(2)}
                       </TableCell>
                       <TableCell>
                         <Button
@@ -419,20 +419,20 @@ export function PurchaseOrderForm() {
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
                 <span className="font-medium">
-                  ${subtotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                  ₹{subtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Tax (8%)</span>
                 <span className="font-medium">
-                  ${tax.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                  ₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
               <Separator />
               <div className="flex items-center justify-between text-base">
                 <span className="font-semibold">Total</span>
-                <span className="font-bold text-[#2563EB]">
-                  ${total.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                <span className="font-bold text-brand">
+                  ₹{total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
             </CardContent>
@@ -511,11 +511,11 @@ export function PurchaseOrderForm() {
             </CardHeader>
             <CardContent className="space-y-2 text-xs text-muted-foreground">
               <p>
-                All purchase orders above $10,000 require manager approval before
+                All purchase orders above ₹10,000 require manager approval before
                 being sent to the finance department.
               </p>
               <p>
-                Orders exceeding $50,000 require VP-level authorization in
+                Orders exceeding ₹50,000 require VP-level authorization in
                 addition to standard approvals.
               </p>
               <p>

@@ -12,6 +12,7 @@ export async function GET() {
       name: user.name,
       role: user.role,
       initials: initials(user.name),
+      avatarUrl: user.avatarUrl,
     },
   });
 }

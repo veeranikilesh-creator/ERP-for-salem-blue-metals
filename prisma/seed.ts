@@ -12,6 +12,13 @@ async function main() {
   // Users
   const users = [
     {
+      username: "superadmin",
+      email: "superadmin@sasha-erp.local",
+      name: "Sasha Super Admin",
+      role: "superadmin",
+      password: "superadmin123",
+    },
+    {
       username: "admin",
       email: "admin@sasha-erp.local",
       name: "Sasha Admin",
@@ -26,11 +33,11 @@ async function main() {
       password: "manager123",
     },
     {
-      username: "user",
-      email: "user@sasha-erp.local",
+      username: "employee",
+      email: "employee@sasha-erp.local",
       name: "John Doe",
-      role: "user",
-      password: "user123",
+      role: "employee",
+      password: "employee123",
     },
   ];
 

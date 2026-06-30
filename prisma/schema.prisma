@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -13,7 +13,8 @@ model User {
   email     String   @unique
   password  String
   name      String
-  role      String   @default("user")
+  role      String   @default("employee")
+  avatarUrl String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -88,4 +89,97 @@ model PurchaseOrderItem {
   quantity    Int           @default(1)
   unitPrice   Float         @default(0)
   order       PurchaseOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Vendor {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  category  String
+  email     String?
+  phone     String?
+  onTimePct Int      @default(95)
+  spendYtd  Float    @default(0)
+  status    String   @default("Active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Rfq {
+  id        String   @id @default(cuid())
+  rfqNo     String   @unique
+  item      String
+  vendors   Int      @default(0)
+  deadline  String
+  estValue  Float    @default(0)
+  status    String   @default("Open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  payNo     String   @unique
+  party     String
+  method    String
+  date      String
+  amount    Float
+  status    String   @default("Paid")
+  invoiceId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Expense {
+  id        String   @id @default(cuid())
+  expNo     String   @unique
+  category  String
+  submitter String
+  date      String
+  amount    Float
+  status    String   @default("Pending")
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  segment   String
+  email     String?
+  orders    Int      @default(0)
+  ltv       Float    @default(0)
+  status    String   @default("Active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LeaveRequest {
+  id        String   @id @default(cuid())
+  reqNo     String   @unique
+  userId    String
+  userName  String
+  type      String
+  fromDate  String
+  toDate    String
+  days      Int      @default(1)
+  status    String   @default("Pending")
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  taskNo    String   @unique
+  title     String
+  project   String
+  assignee  String
+  priority  String   @default("Medium")
+  dueDate   String
+  status    String   @default("Pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

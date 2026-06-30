@@ -20,8 +20,12 @@ export function proxy(request: NextRequest) {
   const session = request.cookies.get(SESSION_COOKIE)?.value;
   if (session) return NextResponse.next();
 
-  // Send unauthenticated users to the correct login portal.
-  const target = pathname.startsWith("/admin") ? "/admin/login" : "/login";
+  // Send unauthenticated users to the correct login portal per prefix.
+  const target = pathname.startsWith("/admin")
+    ? "/admin/login"
+    : pathname.startsWith("/user")
+      ? "/user/login"
+      : "/login";
   const loginUrl = new URL(target, request.url);
   loginUrl.searchParams.set("redirect", pathname);
   return NextResponse.redirect(loginUrl);

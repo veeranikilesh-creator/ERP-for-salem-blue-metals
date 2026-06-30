@@ -498,7 +498,7 @@ export const userActivityTimeline = [
   {
     id: 1,
     action: "Submitted expense report",
-    detail: "Travel expenses - $1,240.00",
+    detail: "Travel expenses - ₹1,240.00",
     time: "10 min ago",
     icon: "receipt" as const,
   },

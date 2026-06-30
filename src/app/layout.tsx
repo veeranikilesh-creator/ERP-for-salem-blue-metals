@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "next-themes";
+import { CursorGlowTracker } from "@/components/erp/cursor-glow-tracker";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -27,18 +28,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrains.variable} antialiased bg-zinc-950 text-zinc-100 font-sans`}
+        className={`${inter.variable} ${jetbrains.variable} antialiased font-sans`}
       >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          forcedTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
           {children}
+          <CursorGlowTracker />
           <Toaster />
         </ThemeProvider>
       </body>

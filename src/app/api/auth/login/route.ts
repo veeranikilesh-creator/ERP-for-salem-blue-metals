@@ -2,6 +2,29 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { SESSION_COOKIE, initials } from "@/lib/auth";
+import { findDemoUser, type DemoUser } from "@/lib/demo-users";
+
+async function findUser(identifier: string): Promise<DemoUser | null> {
+  try {
+    const user = identifier.includes("@")
+      ? await db.user.findUnique({ where: { email: identifier } })
+      : await db.user.findUnique({ where: { username: identifier } });
+    if (user) {
+      return {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+        password: user.password,
+        name: user.name,
+        role: user.role,
+        avatarUrl: user.avatarUrl ?? null,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 export async function POST(req: Request) {
   let body: { email?: string; username?: string; password?: string };
@@ -20,9 +43,10 @@ export async function POST(req: Request) {
     );
   }
 
-  const user = identifier.includes("@")
-    ? await db.user.findUnique({ where: { email: identifier } })
-    : await db.user.findUnique({ where: { username: identifier } });
+  let user = await findUser(identifier);
+  if (!user) {
+    user = await findDemoUser(identifier);
+  }
 
   if (!user) {
     return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
@@ -41,6 +65,7 @@ export async function POST(req: Request) {
       name: user.name,
       role: user.role,
       initials: initials(user.name),
+      avatarUrl: user.avatarUrl,
     },
   });
   res.cookies.set(SESSION_COOKIE, user.id, {

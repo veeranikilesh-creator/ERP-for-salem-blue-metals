@@ -1,0 +1,456 @@
+{
+  "exportedAt": "2026-06-17T05:47:10.193Z",
+  "counts": {
+    "users": 3,
+    "invoices": 10,
+    "employees": 12,
+    "inventoryItems": 10,
+    "purchaseOrders": 1,
+    "purchaseOrderItems": 1
+  },
+  "users": [
+    {
+      "id": "cmq9ate6t00001ungp68tnatc",
+      "username": "admin",
+      "email": "admin@sasha-erp.local",
+      "password": "$2b$10$KNEsuf3E/KnfM3Amq5cdz.OJZvm9lijahZyeKDAB5n51HL.U.Rr.S",
+      "name": "Sasha Admin",
+      "role": "admin",
+      "createdAt": "2026-06-11T09:31:54.002Z",
+      "updatedAt": "2026-06-16T05:23:18.965Z"
+    },
+    {
+      "id": "cmq9ate9h00011ungzr6p8ewa",
+      "username": "user",
+      "email": "user@sasha-erp.local",
+      "password": "$2b$10$EQCnMojkxYQrgYzIjegl7eFgoVm4QWVxkJcchtfB5WDSt3zN4E.hy",
+      "name": "John Doe",
+      "role": "user",
+      "createdAt": "2026-06-11T09:31:54.101Z",
+      "updatedAt": "2026-06-16T05:23:19.131Z"
+    },
+    {
+      "id": "cmqf82dga00011um0dgx4tcsq",
+      "username": "manager",
+      "email": "manager@sasha-erp.local",
+      "password": "$2b$10$NTdgR0wqTXd2zY3Rk02sce6dJ72rxp9uJhwO.bC6KB/yaQSYbID7O",
+      "name": "Maya Manager",
+      "role": "manager",
+      "createdAt": "2026-06-15T13:01:31.162Z",
+      "updatedAt": "2026-06-16T05:23:19.060Z"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-2025-001",
+      "customer": "Acme Corporation",
+      "date": "2025-06-10",
+      "dueDate": "2025-07-10",
+      "amount": 45200,
+      "status": "Paid",
+      "items": 5,
+      "createdAt": "2026-06-15T12:36:15.747Z",
+      "updatedAt": "2026-06-15T12:36:15.747Z"
+    },
+    {
+      "id": "INV-2025-002",
+      "customer": "Globex Inc",
+      "date": "2025-06-09",
+      "dueDate": "2025-07-09",
+      "amount": 28750,
+      "status": "Pending",
+      "items": 3,
+      "createdAt": "2026-06-15T12:36:15.755Z",
+      "updatedAt": "2026-06-15T12:36:15.755Z"
+    },
+    {
+      "id": "INV-2025-003",
+      "customer": "Wayne Enterprises",
+      "date": "2025-06-08",
+      "dueDate": "2025-07-08",
+      "amount": 63100,
+      "status": "Paid",
+      "items": 8,
+      "createdAt": "2026-06-15T12:36:15.762Z",
+      "updatedAt": "2026-06-15T12:36:15.762Z"
+    },
+    {
+      "id": "INV-2025-004",
+      "customer": "Stark Industries",
+      "date": "2025-06-07",
+      "dueDate": "2025-06-22",
+      "amount": 18900,
+      "status": "Overdue",
+      "items": 2,
+      "createdAt": "2026-06-15T12:36:15.769Z",
+      "updatedAt": "2026-06-15T12:36:15.769Z"
+    },
+    {
+      "id": "INV-2025-005",
+      "customer": "Umbrella Corp",
+      "date": "2025-06-06",
+      "dueDate": "2025-07-06",
+      "amount": 37450,
+      "status": "Pending",
+      "items": 6,
+      "createdAt": "2026-06-15T12:36:15.776Z",
+      "updatedAt": "2026-06-15T12:36:15.776Z"
+    },
+    {
+      "id": "INV-2025-006",
+      "customer": "Cyberdyne Systems",
+      "date": "2025-06-05",
+      "dueDate": "2025-07-05",
+      "amount": 52800,
+      "status": "Paid",
+      "items": 4,
+      "createdAt": "2026-06-15T12:36:15.783Z",
+      "updatedAt": "2026-06-15T12:36:15.783Z"
+    },
+    {
+      "id": "INV-2025-007",
+      "customer": "Oscorp Industries",
+      "date": "2025-06-04",
+      "dueDate": "2025-06-19",
+      "amount": 15300,
+      "status": "Overdue",
+      "items": 2,
+      "createdAt": "2026-06-15T12:36:15.789Z",
+      "updatedAt": "2026-06-15T12:36:15.789Z"
+    },
+    {
+      "id": "INV-2025-008",
+      "customer": "LexCorp",
+      "date": "2025-06-03",
+      "dueDate": "2025-07-03",
+      "amount": 41600,
+      "status": "Pending",
+      "items": 7,
+      "createdAt": "2026-06-15T12:36:15.796Z",
+      "updatedAt": "2026-06-15T12:36:15.796Z"
+    },
+    {
+      "id": "INV-2025-009",
+      "customer": "Aperture Science",
+      "date": "2025-06-02",
+      "dueDate": "2025-07-02",
+      "amount": 29750,
+      "status": "Paid",
+      "items": 3,
+      "createdAt": "2026-06-15T12:36:15.802Z",
+      "updatedAt": "2026-06-15T12:36:15.802Z"
+    },
+    {
+      "id": "INV-2025-010",
+      "customer": "Massive Dynamic",
+      "date": "2025-06-01",
+      "dueDate": "2025-06-16",
+      "amount": 76200,
+      "status": "Overdue",
+      "items": 10,
+      "createdAt": "2026-06-15T12:36:15.809Z",
+      "updatedAt": "2026-06-15T12:36:15.809Z"
+    }
+  ],
+  "employees": [
+    {
+      "id": "EMP-001",
+      "name": "Sarah Chen",
+      "role": "VP of Engineering",
+      "department": "Engineering",
+      "email": "sarah.chen@company.com",
+      "status": "Active",
+      "joinDate": "2021-03-15",
+      "avatar": "SC",
+      "createdAt": "2026-06-15T12:36:15.816Z",
+      "updatedAt": "2026-06-15T12:36:15.816Z"
+    },
+    {
+      "id": "EMP-002",
+      "name": "Marcus Johnson",
+      "role": "Senior Accountant",
+      "department": "Finance",
+      "email": "marcus.j@company.com",
+      "status": "Active",
+      "joinDate": "2022-01-10",
+      "avatar": "MJ",
+      "createdAt": "2026-06-15T12:36:15.823Z",
+      "updatedAt": "2026-06-15T12:36:15.823Z"
+    },
+    {
+      "id": "EMP-003",
+      "name": "Emily Rodriguez",
+      "role": "HR Manager",
+      "department": "Human Resources",
+      "email": "emily.r@company.com",
+      "status": "Active",
+      "joinDate": "2020-07-22",
+      "avatar": "ER",
+      "createdAt": "2026-06-15T12:36:15.829Z",
+      "updatedAt": "2026-06-15T12:36:15.829Z"
+    },
+    {
+      "id": "EMP-004",
+      "name": "David Kim",
+      "role": "Supply Chain Analyst",
+      "department": "Procurement",
+      "email": "david.k@company.com",
+      "status": "On Leave",
+      "joinDate": "2023-05-08",
+      "avatar": "DK",
+      "createdAt": "2026-06-15T12:36:15.835Z",
+      "updatedAt": "2026-06-15T12:36:15.835Z"
+    },
+    {
+      "id": "EMP-005",
+      "name": "Priya Patel",
+      "role": "Sales Director",
+      "department": "Sales",
+      "email": "priya.p@company.com",
+      "status": "Active",
+      "joinDate": "2019-11-01",
+      "avatar": "PP",
+      "createdAt": "2026-06-15T12:36:15.842Z",
+      "updatedAt": "2026-06-15T12:36:15.842Z"
+    },
+    {
+      "id": "EMP-006",
+      "name": "James Wilson",
+      "role": "Production Manager",
+      "department": "Manufacturing",
+      "email": "james.w@company.com",
+      "status": "Active",
+      "joinDate": "2021-08-14",
+      "avatar": "JW",
+      "createdAt": "2026-06-15T12:36:15.848Z",
+      "updatedAt": "2026-06-15T12:36:15.848Z"
+    },
+    {
+      "id": "EMP-007",
+      "name": "Lisa Thompson",
+      "role": "Financial Analyst",
+      "department": "Finance",
+      "email": "lisa.t@company.com",
+      "status": "Active",
+      "joinDate": "2022-09-20",
+      "avatar": "LT",
+      "createdAt": "2026-06-15T12:36:15.854Z",
+      "updatedAt": "2026-06-15T12:36:15.854Z"
+    },
+    {
+      "id": "EMP-008",
+      "name": "Robert Garcia",
+      "role": "Inventory Controller",
+      "department": "Inventory",
+      "email": "robert.g@company.com",
+      "status": "Active",
+      "joinDate": "2023-02-13",
+      "avatar": "RG",
+      "createdAt": "2026-06-15T12:36:15.862Z",
+      "updatedAt": "2026-06-15T12:36:15.862Z"
+    },
+    {
+      "id": "EMP-009",
+      "name": "Amanda Foster",
+      "role": "Recruitment Lead",
+      "department": "Human Resources",
+      "email": "amanda.f@company.com",
+      "status": "Remote",
+      "joinDate": "2022-04-05",
+      "avatar": "AF",
+      "createdAt": "2026-06-15T12:36:15.869Z",
+      "updatedAt": "2026-06-15T12:36:15.869Z"
+    },
+    {
+      "id": "EMP-010",
+      "name": "Michael Chang",
+      "role": "Quality Assurance Lead",
+      "department": "Manufacturing",
+      "email": "michael.c@company.com",
+      "status": "Active",
+      "joinDate": "2020-12-01",
+      "avatar": "MC",
+      "createdAt": "2026-06-15T12:36:15.874Z",
+      "updatedAt": "2026-06-15T12:36:15.874Z"
+    },
+    {
+      "id": "EMP-011",
+      "name": "Jennifer Adams",
+      "role": "Accounts Payable Specialist",
+      "department": "Finance",
+      "email": "jennifer.a@company.com",
+      "status": "Active",
+      "joinDate": "2023-07-18",
+      "avatar": "JA",
+      "createdAt": "2026-06-15T12:36:15.880Z",
+      "updatedAt": "2026-06-15T12:36:15.880Z"
+    },
+    {
+      "id": "EMP-012",
+      "name": "Thomas Brown",
+      "role": "Warehouse Supervisor",
+      "department": "Inventory",
+      "email": "thomas.b@company.com",
+      "status": "Active",
+      "joinDate": "2021-06-25",
+      "avatar": "TB",
+      "createdAt": "2026-06-15T12:36:15.885Z",
+      "updatedAt": "2026-06-15T12:36:15.885Z"
+    }
+  ],
+  "inventoryItems": [
+    {
+      "id": "SKU-001",
+      "name": "Steel Rods (10mm)",
+      "category": "Raw Materials",
+      "quantity": 2500,
+      "unit": "pcs",
+      "unitPrice": 12.5,
+      "reorderPoint": 500,
+      "warehouse": "Warehouse A",
+      "status": "In Stock",
+      "createdAt": "2026-06-15T12:36:15.891Z",
+      "updatedAt": "2026-06-15T12:36:15.891Z"
+    },
+    {
+      "id": "SKU-002",
+      "name": "Circuit Board Assembly",
+      "category": "Finished Goods",
+      "quantity": 340,
+      "unit": "pcs",
+      "unitPrice": 85,
+      "reorderPoint": 100,
+      "warehouse": "Warehouse B",
+      "status": "In Stock",
+      "createdAt": "2026-06-15T12:36:15.896Z",
+      "updatedAt": "2026-06-15T12:36:15.896Z"
+    },
+    {
+      "id": "SKU-003",
+      "name": "Industrial Adhesive",
+      "category": "MRO Supplies",
+      "quantity": 45,
+      "unit": "tubes",
+      "unitPrice": 28.75,
+      "reorderPoint": 50,
+      "warehouse": "Warehouse A",
+      "status": "Low Stock",
+      "createdAt": "2026-06-15T12:36:15.902Z",
+      "updatedAt": "2026-06-15T12:36:15.902Z"
+    },
+    {
+      "id": "SKU-004",
+      "name": "Motor Assembly Unit",
+      "category": "Work in Progress",
+      "quantity": 85,
+      "unit": "pcs",
+      "unitPrice": 245,
+      "reorderPoint": 30,
+      "warehouse": "Warehouse C",
+      "status": "In Stock",
+      "createdAt": "2026-06-15T12:36:15.909Z",
+      "updatedAt": "2026-06-15T12:36:15.909Z"
+    },
+    {
+      "id": "SKU-005",
+      "name": "Corrugated Boxes (Large)",
+      "category": "Packaging",
+      "quantity": 0,
+      "unit": "pcs",
+      "unitPrice": 3.25,
+      "reorderPoint": 200,
+      "warehouse": "Warehouse A",
+      "status": "Out of Stock",
+      "createdAt": "2026-06-15T12:36:15.915Z",
+      "updatedAt": "2026-06-15T12:36:15.915Z"
+    },
+    {
+      "id": "SKU-006",
+      "name": "Copper Wire Spool",
+      "category": "Raw Materials",
+      "quantity": 120,
+      "unit": "spools",
+      "unitPrice": 67.5,
+      "reorderPoint": 40,
+      "warehouse": "Warehouse B",
+      "status": "In Stock",
+      "createdAt": "2026-06-15T12:36:15.922Z",
+      "updatedAt": "2026-06-15T12:36:15.922Z"
+    },
+    {
+      "id": "SKU-007",
+      "name": "LED Display Module",
+      "category": "Finished Goods",
+      "quantity": 12,
+      "unit": "pcs",
+      "unitPrice": 145,
+      "reorderPoint": 50,
+      "warehouse": "Warehouse B",
+      "status": "Low Stock",
+      "createdAt": "2026-06-15T12:36:15.927Z",
+      "updatedAt": "2026-06-15T12:36:15.927Z"
+    },
+    {
+      "id": "SKU-008",
+      "name": "Safety Gloves (Box)",
+      "category": "MRO Supplies",
+      "quantity": 890,
+      "unit": "boxes",
+      "unitPrice": 15,
+      "reorderPoint": 100,
+      "warehouse": "Warehouse A",
+      "status": "In Stock",
+      "createdAt": "2026-06-15T12:36:15.932Z",
+      "updatedAt": "2026-06-15T12:36:15.932Z"
+    },
+    {
+      "id": "SKU-009",
+      "name": "Hydraulic Pump",
+      "category": "Raw Materials",
+      "quantity": 28,
+      "unit": "pcs",
+      "unitPrice": 890,
+      "reorderPoint": 10,
+      "warehouse": "Warehouse C",
+      "status": "In Stock",
+      "createdAt": "2026-06-15T12:36:15.936Z",
+      "updatedAt": "2026-06-15T12:36:15.936Z"
+    },
+    {
+      "id": "SKU-010",
+      "name": "Plastic Pellets (50kg)",
+      "category": "Raw Materials",
+      "quantity": 0,
+      "unit": "bags",
+      "unitPrice": 42,
+      "reorderPoint": 30,
+      "warehouse": "Warehouse A",
+      "status": "Out of Stock",
+      "createdAt": "2026-06-15T12:36:15.941Z",
+      "updatedAt": "2026-06-15T12:36:15.941Z"
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "PO-2026-001",
+      "vendor": "SteelCorp Industries",
+      "status": "draft",
+      "notes": null,
+      "subtotal": 62.5,
+      "tax": 5,
+      "total": 67.5,
+      "createdAt": "2026-06-15T12:44:57.778Z",
+      "updatedAt": "2026-06-15T12:44:57.778Z"
+    }
+  ],
+  "purchaseOrderItems": [
+    {
+      "id": "cmqf7h2yb00001unwb6c624b1",
+      "orderId": "PO-2026-001",
+      "sku": "Steel Rods",
+      "name": "Steel Rods",
+      "quantity": 5,
+      "unitPrice": 12.5
+    }
+  ]
+}

@@ -283,12 +283,12 @@ export function InventoryGrid() {
         </Card>
         <Card className="shadow-sm">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-[#2563EB]/10 flex items-center justify-center">
-              <span className="text-[#2563EB] text-sm font-bold">$</span>
+            <div className="h-9 w-9 rounded-lg bg-brand-soft ring-1 ring-[color:var(--brand)]/30 flex items-center justify-center">
+              <span className="text-brand text-sm font-bold">₹</span>
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Total Value</p>
-              <p className="text-lg font-bold">${totalValue.toLocaleString()}</p>
+              <p className="text-lg font-bold">₹{totalValue.toLocaleString("en-IN")}</p>
             </div>
           </CardContent>
         </Card>
@@ -409,8 +409,8 @@ export function InventoryGrid() {
                         <span className="text-[10px] text-muted-foreground">Reorder at {item.reorderPoint}</span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-sm text-right">${item.unitPrice.toFixed(2)}</TableCell>
-                    <TableCell className="text-sm font-medium text-right">${(item.quantity * item.unitPrice).toLocaleString()}</TableCell>
+                    <TableCell className="text-sm text-right">₹{item.unitPrice.toFixed(2)}</TableCell>
+                    <TableCell className="text-sm font-medium text-right">₹{(item.quantity * item.unitPrice).toLocaleString("en-IN")}</TableCell>
                     <TableCell className="text-sm text-muted-foreground">{item.warehouse}</TableCell>
                     <TableCell>
                       <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusConfig[item.status]?.color ?? ""}`}>

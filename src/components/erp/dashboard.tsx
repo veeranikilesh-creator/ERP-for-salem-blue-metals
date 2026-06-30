@@ -5,8 +5,6 @@ import {
   FileText,
   Package,
   Users,
-  TrendingUp,
-  TrendingDown,
   ShoppingCart,
   UserPlus,
   Plus,
@@ -46,52 +44,80 @@ import {
   recentTransactions,
 } from "@/lib/erp-data";
 import { useERPStore } from "@/lib/erp-store";
+import { KpiCard } from "./kpi-card";
 
 const revenueChartConfig = {
-  revenue: { label: "Revenue", color: "#2563EB" },
+  revenue: { label: "Revenue", color: "#f97316" },
   expenses: { label: "Expenses", color: "#94a3b8" },
 } satisfies ChartConfig;
 
 const inventoryChartConfig = {
-  rawMaterials: { label: "Raw Materials", color: "#2563EB" },
+  rawMaterials: { label: "Raw Materials", color: "#f97316" },
   finishedGoods: { label: "Finished Goods", color: "#10b981" },
   wip: { label: "Work in Progress", color: "#f59e0b" },
   mro: { label: "MRO Supplies", color: "#8b5cf6" },
   packaging: { label: "Packaging", color: "#ec4899" },
 } satisfies ChartConfig;
 
-const kpiCards = [
+type KpiTarget = {
+  screen: "invoices" | "employees" | "inventory" | "purchase-order";
+  module: string;
+};
+
+const kpiCards: Array<{
+  title: string;
+  value: number;
+  display: (n: number) => string;
+  change: string;
+  trend: "up" | "down";
+  icon: typeof DollarSign;
+  description: string;
+  spark: number[];
+  target: KpiTarget;
+}> = [
   {
     title: "Total Revenue",
-    value: "$2,936,000",
+    value: 2936000,
+    display: (n) => `₹${(n / 1000).toFixed(0)}K`,
     change: "+12.5%",
-    trend: "up" as const,
+    trend: "up",
     icon: DollarSign,
     description: "vs last quarter",
+    spark: [22, 24, 23, 28, 27, 31, 30, 34, 33, 37, 36, 40],
+    target: { screen: "invoices", module: "Invoices" },
   },
   {
     title: "Outstanding Invoices",
-    value: "$148,600",
+    value: 148600,
+    display: (n) => `₹${(n / 1000).toFixed(1)}K`,
     change: "+3.2%",
-    trend: "down" as const,
+    trend: "down",
     icon: FileText,
     description: "4 invoices pending",
+    spark: [12, 14, 13, 16, 15, 17, 16, 15, 16, 17, 15, 14],
+    target: { screen: "invoices", module: "Invoices" },
   },
   {
     title: "Inventory Value",
-    value: "$1,284,500",
+    value: 1284500,
+    display: (n) => `₹${(n / 1000).toFixed(0)}K`,
     change: "+8.1%",
-    trend: "up" as const,
+    trend: "up",
     icon: Package,
     description: "across 3 warehouses",
+    spark: [18, 19, 18, 21, 22, 22, 24, 25, 24, 26, 27, 28],
+    target: { screen: "inventory", module: "Stock Overview" },
   },
   {
     title: "Active Employees",
-    value: "247",
+    value: 247,
+    display: (n) => Math.round(n).toString(),
     change: "+2.3%",
-    trend: "up" as const,
+    trend: "up",
     icon: Users,
     description: "12 departments",
+    spark: [220, 224, 226, 228, 230, 233, 235, 238, 240, 243, 245, 247],
+    target: { screen: "employees", module: "Employee Directory" },
   },
 ];
 
@@ -113,51 +139,26 @@ export function Dashboard() {
     <div className="space-y-6">
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {kpiCards.map((kpi) => {
-          const Icon = kpi.icon;
-          return (
-            <Card key={kpi.title} className="shadow-sm hover:shadow-md transition-shadow">
-              <CardContent className="p-5">
-                <div className="flex items-start justify-between">
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground font-medium">
-                      {kpi.title}
-                    </p>
-                    <p className="text-2xl font-bold tracking-tight">
-                      {kpi.value}
-                    </p>
-                  </div>
-                  <div className="h-10 w-10 rounded-lg bg-[#2563EB]/10 flex items-center justify-center shrink-0">
-                    <Icon className="h-5 w-5 text-[#2563EB]" />
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 mt-3">
-                  {kpi.trend === "up" ? (
-                    <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
-                  ) : (
-                    <TrendingDown className="h-3.5 w-3.5 text-red-500" />
-                  )}
-                  <span
-                    className={`text-xs font-semibold ${
-                      kpi.trend === "up" ? "text-emerald-600" : "text-red-500"
-                    }`}
-                  >
-                    {kpi.change}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {kpi.description}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+        {kpiCards.map((kpi) => (
+          <KpiCard
+            key={kpi.title}
+            title={kpi.title}
+            value={kpi.value}
+            display={kpi.display}
+            change={kpi.change}
+            trend={kpi.trend}
+            description={kpi.description}
+            icon={kpi.icon}
+            spark={kpi.spark}
+            onClick={() => navigateTo(kpi.target.screen, kpi.target.module)}
+          />
+        ))}
       </div>
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Revenue vs Expenses Line Chart */}
-        <Card className="lg:col-span-2 shadow-sm">
+        <Card className="lg:col-span-2 glass-card cursor-glow !bg-transparent rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold">
               Revenue vs Expenses
@@ -183,16 +184,16 @@ export function Dashboard() {
                   tickLine={false}
                   axisLine={false}
                   tickMargin={8}
-                  tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
+                  tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
                 />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
                 <Line
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#2563EB"
+                  stroke="#f97316"
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: "#2563EB" }}
+                  dot={{ r: 3, fill: "#f97316" }}
                   activeDot={{ r: 5 }}
                 />
                 <Line
@@ -210,7 +211,7 @@ export function Dashboard() {
         </Card>
 
         {/* Inventory Category Donut Chart */}
-        <Card className="shadow-sm">
+        <Card className="glass-card cursor-glow !bg-transparent rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold">
               Inventory Breakdown
@@ -252,7 +253,7 @@ export function Dashboard() {
       {/* Recent Transactions & Quick Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         {/* Recent Transactions Table */}
-        <Card className="lg:col-span-3 shadow-sm">
+        <Card className="lg:col-span-3 glass-card cursor-glow !bg-transparent rounded-xl">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <div>
@@ -289,6 +290,7 @@ export function Dashboard() {
                 {recentTransactions.map((txn) => (
                   <TableRow
                     key={txn.id}
+                    onClick={() => navigateTo("invoices", "Invoices")}
                     className="cursor-pointer hover:bg-muted/50 transition-colors"
                   >
                     <TableCell className="text-xs font-mono text-muted-foreground">
@@ -304,7 +306,7 @@ export function Dashboard() {
                       {txn.date}
                     </TableCell>
                     <TableCell className="text-sm font-medium text-right">
-                      ${txn.amount.toLocaleString("en-US", {
+                      ₹{txn.amount.toLocaleString("en-IN", {
                         minimumFractionDigits: 2,
                       })}
                     </TableCell>
@@ -325,7 +327,7 @@ export function Dashboard() {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="shadow-sm">
+        <Card className="glass-card cursor-glow !bg-transparent rounded-xl">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold">
               Quick Actions
@@ -336,21 +338,21 @@ export function Dashboard() {
           </CardHeader>
           <CardContent className="pt-0 space-y-3">
             <Button
-              className="w-full justify-start gap-3 h-11 bg-[#2563EB] hover:bg-[#1d4ed8]"
+              className="btn-shimmer w-full justify-start gap-3 h-11 bg-[#f97316] hover:bg-[#ea580c] text-white"
               onClick={() => navigateTo("purchase-order", "Purchase Orders")}
             >
               <ShoppingCart className="h-4 w-4" />
               <span className="text-sm">New Purchase Order</span>
             </Button>
             <Button
-              className="w-full justify-start gap-3 h-11 bg-[#2563EB] hover:bg-[#1d4ed8]"
+              className="btn-shimmer w-full justify-start gap-3 h-11 bg-[#f97316] hover:bg-[#ea580c] text-white"
               onClick={() => navigateTo("invoices", "Invoices")}
             >
               <FileText className="h-4 w-4" />
               <span className="text-sm">Create Invoice</span>
             </Button>
             <Button
-              className="w-full justify-start gap-3 h-11 bg-[#2563EB] hover:bg-[#1d4ed8]"
+              className="btn-shimmer w-full justify-start gap-3 h-11 bg-[#f97316] hover:bg-[#ea580c] text-white"
               onClick={() => navigateTo("employees", "Employee Directory")}
             >
               <UserPlus className="h-4 w-4" />

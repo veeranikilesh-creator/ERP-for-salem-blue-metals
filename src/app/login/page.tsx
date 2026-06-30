@@ -1,5 +1,5 @@
-import { SecurityCheckpoint } from "@/components/erp/security-checkpoint";
+import { LandingLogin } from "@/components/auth/landing-login";
 
-export default function StaffLoginPage() {
-  return <SecurityCheckpoint portal="staff" />;
+export default function AdminLoginPage() {
+  return <LandingLogin portal="admin" />;
 }

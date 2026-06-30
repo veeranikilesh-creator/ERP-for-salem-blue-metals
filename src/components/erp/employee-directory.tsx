@@ -46,6 +46,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { EmployeeDetailDrawer } from "./employee-detail-drawer";
 
 const statusColorMap: Record<string, string> = {
   Active: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -218,8 +219,44 @@ export function EmployeeDirectory() {
     }
   };
 
+  const activeCount = employees.filter((e) => e.status === "Active").length;
+  const onLeaveCount = employees.filter((e) =>
+    e.status.toLowerCase().includes("leave"),
+  ).length;
+  const newThisMonth = employees.filter((e) => {
+    try {
+      const d = new Date(e.joinDate);
+      const now = new Date();
+      return (
+        d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()
+      );
+    } catch {
+      return false;
+    }
+  }).length;
+
   return (
     <div className="space-y-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { label: "Total Employees", value: employees.length, accent: "text-brand" },
+          { label: "Active", value: activeCount, accent: "text-emerald-500" },
+          { label: "On Leave", value: onLeaveCount, accent: "text-amber-500" },
+          { label: "New (This Month)", value: newThisMonth, accent: "text-violet-500" },
+        ].map((s) => (
+          <Card key={s.label} className="glass-card !bg-transparent rounded-xl">
+            <CardContent className="p-4">
+              <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
+                {s.label}
+              </p>
+              <p className={`text-2xl font-bold tracking-tight tabular-nums mt-1 ${s.accent}`}>
+                {loading ? "…" : s.value}
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">Employee Directory</h2>
@@ -267,7 +304,7 @@ export function EmployeeDirectory() {
               <List className="h-3.5 w-3.5" />
             </Button>
           </div>
-          <Button size="sm" className="h-9 gap-1.5 text-sm bg-[#2563EB] hover:bg-[#1d4ed8]" onClick={openNew}>
+          <Button size="sm" className="h-9 gap-1.5 text-sm bg-[#f97316] hover:bg-[#ea580c] text-white" onClick={openNew}>
             <Plus className="h-3.5 w-3.5" />
             Add Employee
           </Button>
@@ -437,27 +474,17 @@ export function EmployeeDirectory() {
         </DialogContent>
       </Dialog>
 
-      {/* View Dialog */}
-      <Dialog open={viewOpen} onOpenChange={setViewOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>{viewing?.name}</DialogTitle>
-            <DialogDescription>{viewing?.role}</DialogDescription>
-          </DialogHeader>
-          {viewing && (
-            <div className="grid gap-2 text-sm">
-              <div className="flex justify-between"><span className="text-muted-foreground">Department</span><span>{viewing.department}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Email</span><span>{viewing.email}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Status</span><span>{viewing.status}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Joined</span><span>{viewing.joinDate}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">ID</span><span className="font-mono text-xs">{viewing.id}</span></div>
-            </div>
-          )}
-          <DialogFooter>
-            <Button onClick={() => setViewOpen(false)}>Close</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {/* View Drawer — Zoho-style detail panel */}
+      <EmployeeDetailDrawer
+        employee={viewing}
+        open={viewOpen}
+        onOpenChange={setViewOpen}
+        onSaved={() => load()}
+        onDeleted={() => {
+          setViewOpen(false);
+          load();
+        }}
+      />
     </div>
   );
 }

@@ -49,13 +49,15 @@ import {
   userWeeklyHours,
   userProjectDistribution,
 } from "@/lib/erp-data";
+import { useERPStore } from "@/lib/erp-store";
+import { toast } from "sonner";
 
 const weeklyHoursConfig = {
-  hours: { label: "Hours Worked", color: "#2563EB" },
+  hours: { label: "Hours Worked", color: "#f97316" },
 } satisfies ChartConfig;
 
 const projectConfig = {
-  engineering: { label: "Engineering", color: "#2563EB" },
+  engineering: { label: "Engineering", color: "#f97316" },
   hr: { label: "HR", color: "#10b981" },
   finance: { label: "Finance", color: "#f59e0b" },
   other: { label: "Other", color: "#8b5cf6" },
@@ -68,7 +70,7 @@ const priorityColorMap: Record<string, string> = {
 };
 
 const taskStatusColorMap: Record<string, string> = {
-  "In Progress": "bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/20 dark:text-[#60a5fa]",
+  "In Progress": "bg-[#f97316]/10 text-[#f97316] dark:bg-[#f97316]/20 dark:text-[#60a5fa]",
   "To Do": "bg-muted text-muted-foreground",
   Overdue: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
   Completed: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -97,6 +99,34 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function UserDashboard() {
+  const { setActiveScreen, setActiveModule } = useERPStore();
+
+  const goTo = (screen: "my-tasks" | "my-leaves" | "my-payslips" | "team-chat", module: string) => {
+    setActiveScreen(screen);
+    setActiveModule(module);
+  };
+
+  const handleLogTime = () =>
+    toast.success("Time logged", {
+      description: "Today's hours have been recorded against your current project.",
+    });
+
+  const handleRequestLeave = () => goTo("my-leaves", "HR");
+  const handleDownloadPayslip = () => goTo("my-payslips", "Finance");
+  const handleSubmitExpense = () =>
+    toast.info("Submit Expense", {
+      description: "Expense submission is not yet available in this build.",
+    });
+  const handleViewAllTasks = () => goTo("my-tasks", "Workspace");
+  const handleTimesheet = () =>
+    toast.info("Timesheet", {
+      description: "Weekly timesheet view is not yet available in this build.",
+    });
+  const handleAddTask = () =>
+    toast.info("Add Task", {
+      description: "Task creation modal is not yet available in this build.",
+    });
+
   const totalTasks = userTasks.length;
   const inProgressTasks = userTasks.filter((t) => t.status === "In Progress").length;
   const overdueTasks = userTasks.filter((t) => t.status === "Overdue").length;
@@ -105,53 +135,48 @@ export function UserDashboard() {
   const totalWeekHours = userWeeklyHours.reduce((sum, d) => sum + d.hours, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Welcome Banner */}
-      <Card className="shadow-sm bg-gradient-to-r from-[#1E2A4A] to-[#2d3f6b] text-white border-0">
-        <CardContent className="p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-bold">Good morning, John!</h2>
-              <p className="text-white/70 text-sm mt-1">
-                You have {inProgressTasks} tasks in progress and {overdueTasks} overdue items.
-                Let&apos;s get things done today.
-              </p>
-            </div>
-            <div className="hidden sm:flex items-center gap-3">
-              <Button size="sm" className="bg-[#2563EB] hover:bg-[#1d4ed8] text-white gap-1.5">
-                <Plus className="h-3.5 w-3.5" />
-                Log Time
-              </Button>
-              <Button size="sm" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white gap-1.5">
-                <CalendarDays className="h-3.5 w-3.5" />
-                Request Leave
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-lg font-medium">Good morning, John!</h1>
+          <p className="text-xs text-muted-foreground">
+            You have {inProgressTasks} tasks in progress and {overdueTasks} overdue items.
+          </p>
+        </div>
+        <div className="hidden sm:flex items-center gap-2">
+          <Button onClick={handleLogTime} size="sm" className="h-8 text-xs gap-1.5 bg-brand text-brand-foreground hover:opacity-90">
+            <Plus className="h-3.5 w-3.5" />
+            Log Time
+          </Button>
+          <Button onClick={handleRequestLeave} size="sm" variant="outline" className="h-8 text-xs gap-1.5">
+            <CalendarDays className="h-3.5 w-3.5" />
+            Request Leave
+          </Button>
+        </div>
+      </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="shadow-sm hover:shadow-md transition-shadow">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <Card className="rounded-lg border border-border bg-background">
           <CardContent className="p-5">
             <div className="flex items-start justify-between">
               <div className="space-y-1">
                 <p className="text-sm text-muted-foreground font-medium">My Tasks</p>
                 <p className="text-2xl font-bold tracking-tight">{totalTasks}</p>
               </div>
-              <div className="h-10 w-10 rounded-lg bg-[#2563EB]/10 flex items-center justify-center shrink-0">
-                <CheckSquare className="h-5 w-5 text-[#2563EB]" />
+              <div className="h-10 w-10 rounded-lg bg-[#f97316]/10 flex items-center justify-center shrink-0">
+                <CheckSquare className="h-5 w-5 text-[#f97316]" />
               </div>
             </div>
             <div className="flex items-center gap-2 mt-3">
-              <span className="text-xs font-semibold text-[#2563EB]">{inProgressTasks} in progress</span>
+              <span className="text-xs font-semibold text-[#f97316]">{inProgressTasks} in progress</span>
               <span className="text-xs text-muted-foreground">&middot; {overdueTasks} overdue</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm hover:shadow-md transition-shadow">
+        <Card className="glass-card cursor-glow !bg-transparent rounded-xl">
           <CardContent className="p-5">
             <div className="flex items-start justify-between">
               <div className="space-y-1">
@@ -170,7 +195,7 @@ export function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm hover:shadow-md transition-shadow">
+        <Card className="glass-card cursor-glow !bg-transparent rounded-xl">
           <CardContent className="p-5">
             <div className="flex items-start justify-between">
               <div className="space-y-1">
@@ -190,7 +215,7 @@ export function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm hover:shadow-md transition-shadow">
+        <Card className="glass-card cursor-glow !bg-transparent rounded-xl">
           <CardContent className="p-5">
             <div className="flex items-start justify-between">
               <div className="space-y-1">
@@ -209,9 +234,9 @@ export function UserDashboard() {
       </div>
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         {/* Weekly Hours Chart */}
-        <Card className="lg:col-span-2 shadow-sm">
+        <Card className="lg:col-span-2 rounded-lg border border-border bg-background">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold">Weekly Hours</CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
@@ -233,7 +258,7 @@ export function UserDashboard() {
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <Bar
                   dataKey="hours"
-                  fill="#2563EB"
+                  fill="#f97316"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={48}
                 />
@@ -243,7 +268,7 @@ export function UserDashboard() {
         </Card>
 
         {/* Project Distribution */}
-        <Card className="shadow-sm">
+        <Card className="rounded-lg border border-border bg-background">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold">Project Split</CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
@@ -278,9 +303,9 @@ export function UserDashboard() {
       </div>
 
       {/* Tasks, Activity & Announcements */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         {/* My Tasks */}
-        <Card className="lg:col-span-1 shadow-sm">
+        <Card className="lg:col-span-1 rounded-lg border border-border bg-background">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <div>
@@ -289,7 +314,7 @@ export function UserDashboard() {
                   {totalTasks} tasks assigned
                 </CardDescription>
               </div>
-              <Button size="sm" className="h-8 gap-1.5 text-xs bg-[#2563EB] hover:bg-[#1d4ed8]">
+              <Button onClick={handleAddTask} size="sm" className="h-8 gap-1.5 text-xs bg-brand text-brand-foreground hover:opacity-90">
                 <Plus className="h-3 w-3" />
                 Add
               </Button>
@@ -338,7 +363,7 @@ export function UserDashboard() {
         </Card>
 
         {/* Activity Timeline */}
-        <Card className="lg:col-span-1 shadow-sm">
+        <Card className="lg:col-span-1 rounded-lg border border-border bg-background">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold">Recent Activity</CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
@@ -355,8 +380,8 @@ export function UserDashboard() {
                     {index < userActivityTimeline.length - 1 && (
                       <div className="absolute left-[15px] top-8 bottom-0 w-px bg-border" />
                     )}
-                    <div className="h-8 w-8 rounded-full bg-[#2563EB]/10 flex items-center justify-center shrink-0 z-10">
-                      <Icon className="h-3.5 w-3.5 text-[#2563EB]" />
+                    <div className="h-8 w-8 rounded-full bg-[#f97316]/10 flex items-center justify-center shrink-0 z-10">
+                      <Icon className="h-3.5 w-3.5 text-[#f97316]" />
                     </div>
                     <div className="pb-5 min-w-0">
                       <p className="text-sm font-medium">{activity.action}</p>
@@ -377,11 +402,11 @@ export function UserDashboard() {
         {/* Announcements & Leave */}
         <div className="space-y-4">
           {/* Team Announcements */}
-          <Card className="shadow-sm">
+          <Card className="rounded-lg border border-border bg-background">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <Megaphone className="h-4 w-4 text-[#2563EB]" />
+                  <Megaphone className="h-4 w-4 text-[#f97316]" />
                   Announcements
                 </CardTitle>
                 <Badge variant="secondary" className="text-[10px]">
@@ -409,17 +434,17 @@ export function UserDashboard() {
           </Card>
 
           {/* Leave Summary */}
-          <Card className="shadow-sm">
+          <Card className="rounded-lg border border-border bg-background">
             <CardHeader className="pb-3">
               <CardTitle className="text-base font-semibold flex items-center gap-2">
-                <CalendarDays className="h-4 w-4 text-[#2563EB]" />
+                <CalendarDays className="h-4 w-4 text-[#f97316]" />
                 Leave Overview
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0 space-y-3">
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="p-2 rounded-lg bg-muted/50">
-                  <p className="text-lg font-bold text-[#2563EB]">{leaveBalance}</p>
+                  <p className="text-lg font-bold text-[#f97316]">{leaveBalance}</p>
                   <p className="text-[10px] text-muted-foreground">Remaining</p>
                 </div>
                 <div className="p-2 rounded-lg bg-muted/50">
@@ -451,27 +476,27 @@ export function UserDashboard() {
       </div>
 
       {/* Quick Links */}
-      <Card className="shadow-sm">
+      <Card className="rounded-lg border border-border bg-background">
         <CardContent className="p-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-foreground font-medium mr-2">Quick Links:</span>
-            <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5">
+            <Button onClick={handleDownloadPayslip} variant="outline" size="sm" className="h-8 text-xs gap-1.5">
               <FileText className="h-3 w-3" />
               Download Payslip
             </Button>
-            <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5">
+            <Button onClick={handleRequestLeave} variant="outline" size="sm" className="h-8 text-xs gap-1.5">
               <CalendarDays className="h-3 w-3" />
               Request Leave
             </Button>
-            <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5">
+            <Button onClick={handleSubmitExpense} variant="outline" size="sm" className="h-8 text-xs gap-1.5">
               <Receipt className="h-3 w-3" />
               Submit Expense
             </Button>
-            <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5">
+            <Button onClick={handleViewAllTasks} variant="outline" size="sm" className="h-8 text-xs gap-1.5">
               <CheckSquare className="h-3 w-3" />
               View All Tasks
             </Button>
-            <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5">
+            <Button onClick={handleTimesheet} variant="outline" size="sm" className="h-8 text-xs gap-1.5">
               <Clock className="h-3 w-3" />
               Timesheet
             </Button>

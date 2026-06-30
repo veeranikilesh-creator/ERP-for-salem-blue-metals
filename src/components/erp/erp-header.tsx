@@ -1,8 +1,8 @@
 "use client";
 
-import { Bell, Moon, Search, Sun, X } from "lucide-react";
+import { Bell, Moon, Search, Sun } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -25,14 +25,36 @@ import { useERPStore } from "@/lib/erp-store";
 import { getAccent } from "@/lib/portal-theme";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 
 const adminBreadcrumbs: Record<string, { module: string; page: string }> = {
   dashboard: { module: "Home", page: "Dashboard" },
   invoices: { module: "Finance", page: "Invoice List" },
+  payments: { module: "Finance", page: "Payments" },
+  expenses: { module: "Finance", page: "Expenses" },
+  budgets: { module: "Finance", page: "Budgets" },
   employees: { module: "HR", page: "Employee Directory" },
+  attendance: { module: "HR", page: "Attendance" },
+  departments: { module: "HR", page: "Departments" },
+  "hr-finance":     { module: "HR", page: "Finance" },
+  "hr-operations":  { module: "HR", page: "Operations" },
+  "hr-marketing":   { module: "HR", page: "Marketing" },
+  "hr-service":     { module: "HR", page: "Service" },
+  "hr-sales-team":  { module: "HR", page: "Sales" },
+  "hr-onboarding":  { module: "HR", page: "Onboarding" },
   inventory: { module: "Inventory", page: "Stock Overview" },
+  warehouses: { module: "Inventory", page: "Warehouses" },
+  "inventory-alerts": { module: "Inventory", page: "Alerts" },
   "purchase-order": { module: "Procurement", page: "Purchase Order" },
+  vendors: { module: "Procurement", page: "Vendors" },
+  rfq: { module: "Procurement", page: "RFQ" },
+  "sales-orders": { module: "Sales", page: "Orders" },
+  customers: { module: "Sales", page: "Customers" },
+  quotations: { module: "Sales", page: "Quotations" },
+  "work-orders": { module: "Manufacturing", page: "Work Orders" },
+  bom: { module: "Manufacturing", page: "BOM" },
+  "quality-control": { module: "Manufacturing", page: "Quality Control" },
+  reports: { module: "Reports", page: "Reports" },
+  settings: { module: "System", page: "Settings" },
 };
 
 const userBreadcrumbs: Record<string, { module: string; page: string }> = {
@@ -41,6 +63,7 @@ const userBreadcrumbs: Record<string, { module: string; page: string }> = {
   "my-leaves": { module: "HR", page: "My Leaves" },
   "my-payslips": { module: "Finance", page: "My Payslips" },
   "team-chat": { module: "Communication", page: "Team Chat" },
+  settings: { module: "System", page: "Settings" },
 };
 
 const managerBreadcrumbs: Record<string, { module: string; page: string }> = {
@@ -50,13 +73,17 @@ const managerBreadcrumbs: Record<string, { module: string; page: string }> = {
   "leave-approvals": { module: "HR", page: "Leave Approvals" },
   "my-payslips": { module: "Finance", page: "My Payslips" },
   "team-chat": { module: "Communication", page: "Team Chat" },
+  settings: { module: "System", page: "Settings" },
 };
 
 export function ERPHeader() {
-  const { activeScreen, activeModule, userRole, currentUser, logout } = useERPStore();
+  const { activeScreen, activeModule, userRole, currentUser, logout, setActiveScreen, setActiveModule } = useERPStore();
+  const goToSettings = () => {
+    setActiveScreen("settings");
+    setActiveModule("Settings");
+  };
   const { theme, setTheme } = useTheme();
   const router = useRouter();
-  const [searchOpen, setSearchOpen] = useState(false);
 
   const displayName = currentUser?.name ?? "Guest";
   const displayInitials = currentUser?.initials ?? "G";
@@ -80,7 +107,7 @@ export function ERPHeader() {
   };
 
   return (
-    <header className="h-16 border-b border-zinc-800/60 bg-zinc-950/40 backdrop-blur-md shrink-0 flex items-center justify-between px-6">
+    <header className="h-16 border-b border-border bg-background/60 backdrop-blur-md shrink-0 flex items-center justify-between px-6">
       <div className="flex items-center gap-4">
         {/* Breadcrumbs */}
         <Breadcrumb>
@@ -101,40 +128,19 @@ export function ERPHeader() {
       </div>
 
       <div className="flex items-center gap-2">
-        {/* Search */}
-        <div className="relative">
-          {searchOpen ? (
-            <div className="flex items-center gap-2">
-              <Input
-                autoFocus
-                placeholder="Search anything..."
-                className="w-64 h-9 text-sm"
-                onBlur={() => setSearchOpen(false)}
-              />
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-9 w-9"
-                onClick={() => setSearchOpen(false)}
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="gap-2 text-muted-foreground hover:text-foreground"
-              onClick={() => setSearchOpen(true)}
-            >
-              <Search className="h-4 w-4" />
-              <span className="text-sm hidden sm:inline">Search</span>
-              <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
-                ⌘K
-              </kbd>
-            </Button>
-          )}
-        </div>
+        {/* Search → opens command palette */}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+          className="gap-2 text-muted-foreground hover:text-foreground"
+        >
+          <Search className="h-4 w-4" />
+          <span className="text-sm hidden sm:inline">Search</span>
+          <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+            ⌘K
+          </kbd>
+        </Button>
 
         {/* Dark Mode Toggle */}
         <Button
@@ -161,7 +167,7 @@ export function ERPHeader() {
               </Badge>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-80">
+          <DropdownMenuContent align="end" className="w-80 glass-popover">
             <DropdownMenuLabel className="flex items-center justify-between">
               <span>Notifications</span>
               <Badge variant="secondary" className="text-[10px]">
@@ -219,26 +225,28 @@ export function ERPHeader() {
               className="h-9 gap-2 px-2 hover:bg-accent"
             >
               <Avatar className="h-7 w-7">
-                <AvatarImage src="" />
-                <AvatarFallback className={`bg-zinc-900 ${accent.text} text-[10px] font-mono border ${accent.border}`}>
+                {currentUser?.avatarUrl ? (
+                  <AvatarImage src={currentUser.avatarUrl} alt={displayName} />
+                ) : null}
+                <AvatarFallback className={`bg-brand-soft ${accent.text} text-[10px] font-mono border ${accent.border}`}>
                   {displayInitials}
                 </AvatarFallback>
               </Avatar>
               {userRole === "admin" && currentUser?.email ? (
                 <span className={accent.badge}>{currentUser.email}</span>
               ) : (
-                <span className="text-sm font-medium hidden sm:inline text-zinc-200">
+                <span className="text-sm font-medium hidden sm:inline text-foreground">
                   {displayName}
                 </span>
               )}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuContent align="end" className="w-48 glass-popover">
             <DropdownMenuLabel>
               <div className="flex flex-col font-mono">
-                <span className="text-zinc-100 text-sm">{displayName}</span>
+                <span className="text-foreground text-sm">{displayName}</span>
                 {currentUser?.email && (
-                  <span className="text-[10px] text-zinc-500">{currentUser.email}</span>
+                  <span className="text-[10px] text-muted-foreground">{currentUser.email}</span>
                 )}
                 <span className={`text-[10px] uppercase tracking-widest mt-1 ${accent.text}`}>
                   {accent.label}
@@ -246,9 +254,23 @@ export function ERPHeader() {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Preferences</DropdownMenuItem>
-            {userRole === "admin" && <DropdownMenuItem>API Keys</DropdownMenuItem>}
+            <DropdownMenuItem
+              onClick={goToSettings}
+            >
+              Profile
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={goToSettings}>Preferences</DropdownMenuItem>
+            {userRole === "admin" && (
+              <DropdownMenuItem
+                onClick={() =>
+                  toast.info("API Keys", {
+                    description: "API key management is not yet available in this build.",
+                  })
+                }
+              >
+                API Keys
+              </DropdownMenuItem>
+            )}
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={handleSignOut}

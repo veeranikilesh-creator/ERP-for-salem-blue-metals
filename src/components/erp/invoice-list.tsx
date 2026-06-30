@@ -92,7 +92,7 @@ export function InvoiceList() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [sortField, setSortField] = useState<SortField>("date");
-  const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [viewOpen, setViewOpen] = useState(false);
   const [editing, setEditing] = useState<Invoice | null>(null);
@@ -300,7 +300,7 @@ export function InvoiceList() {
             <div>
               <p className="text-xs text-muted-foreground">Paid</p>
               <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                ${invoices.filter((i) => i.status === "Paid").reduce((s, i) => s + i.amount, 0).toLocaleString()}
+                ₹{invoices.filter((i) => i.status === "Paid").reduce((s, i) => s + i.amount, 0).toLocaleString("en-IN")}
               </p>
             </div>
           </CardContent>
@@ -313,7 +313,7 @@ export function InvoiceList() {
             <div>
               <p className="text-xs text-muted-foreground">Pending</p>
               <p className="text-lg font-bold text-amber-600 dark:text-amber-400">
-                ${invoices.filter((i) => i.status === "Pending").reduce((s, i) => s + i.amount, 0).toLocaleString()}
+                ₹{invoices.filter((i) => i.status === "Pending").reduce((s, i) => s + i.amount, 0).toLocaleString("en-IN")}
               </p>
             </div>
           </CardContent>
@@ -326,7 +326,7 @@ export function InvoiceList() {
             <div>
               <p className="text-xs text-muted-foreground">Overdue</p>
               <p className="text-lg font-bold text-red-600 dark:text-red-400">
-                ${invoices.filter((i) => i.status === "Overdue").reduce((s, i) => s + i.amount, 0).toLocaleString()}
+                ₹{invoices.filter((i) => i.status === "Overdue").reduce((s, i) => s + i.amount, 0).toLocaleString("en-IN")}
               </p>
             </div>
           </CardContent>
@@ -340,7 +340,7 @@ export function InvoiceList() {
             <div>
               <CardTitle className="text-base font-semibold">All Invoices</CardTitle>
               <CardDescription className="text-sm text-muted-foreground">
-                {loading ? "Loading…" : `${filteredInvoices.length} invoices · Total: $${totalAmount.toLocaleString()}`}
+                {loading ? "Loading…" : `${filteredInvoices.length} invoices · Total: ₹${totalAmount.toLocaleString("en-IN")}`}
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
@@ -414,7 +414,7 @@ export function InvoiceList() {
                   <TableCell className="text-sm text-muted-foreground">{invoice.date}</TableCell>
                   <TableCell className="text-sm text-muted-foreground">{invoice.dueDate}</TableCell>
                   <TableCell className="text-sm font-medium text-right">
-                    ${invoice.amount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                    ₹{invoice.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">{invoice.items}</TableCell>
                   <TableCell>
@@ -523,7 +523,7 @@ export function InvoiceList() {
               <div className="flex justify-between"><span className="text-muted-foreground">Due date</span><span>{viewing.dueDate}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Items</span><span>{viewing.items}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Status</span><span>{viewing.status}</span></div>
-              <div className="flex justify-between border-t pt-2 mt-1"><span className="text-muted-foreground">Amount</span><span className="font-bold">${viewing.amount.toLocaleString("en-US", { minimumFractionDigits: 2 })}</span></div>
+              <div className="flex justify-between border-t pt-2 mt-1"><span className="text-muted-foreground">Amount</span><span className="font-bold">₹{viewing.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span></div>
             </div>
           )}
           <DialogFooter>
